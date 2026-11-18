@@ -15,6 +15,8 @@ To run against a locally built `rite-ls`, set `rite.server.path` to the absolute
 
 Setting it at user level works too, but a workspace setting keeps the override scoped to this repo.
 
+The script preview and the dry run run the `rite` command line instead. Point `rite.cli.path` at a locally built `rite` the same way.
+
 ## Packaging
 
 The extension is packaged with [`@vscode/vsce`](https://github.com/microsoft/vscode-vsce):

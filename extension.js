@@ -2,6 +2,8 @@ const { LanguageClient, TransportKind } = require('vscode-languageclient/node');
 const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
+const preview = require('./preview');
+const dryRun = require('./dry-run');
 
 const BINARY_NAME = process.platform === 'win32' ? 'rite-ls.exe' : 'rite-ls';
 
@@ -55,6 +57,8 @@ async function restart(context) {
 
 function activate(context) {
     startClient(context);
+    preview.register(context);
+    dryRun.register(context);
 
     context.subscriptions.push(
         vscode.workspace.onDidChangeConfiguration((event) => {

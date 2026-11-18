@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+- **Rite: Open Script Preview to the Side** shows the script `rite script` makes from the open ceremony, and follows unsaved edits. While the ceremony does not resolve, it keeps the last script that did, under a banner listing the errors.
+- **Rite: Dry-Run Ceremony** runs `rite run --dry-run` on the open ceremony, answering the prompts itself and keeping no transcript. **Rite: Dry-Run Ceremony Interactively** opens the terminal interface instead, where you answer each prompt. Both run in a terminal that stays open after the run.
+- `rite.cli.path` names the `rite` command line these two use, else `rite` on `PATH`. They need `rite` 0.9.0 or newer, and say how to install it when it is missing or older.
+
 ## [0.1.3] - 2026-08-29
 
 ### Changed
