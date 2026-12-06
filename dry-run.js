@@ -1,15 +1,21 @@
 const vscode = require('vscode');
+const os = require('os');
 const path = require('path');
 const { requireCli } = require('./cli');
 const { targetCeremony } = require('./ceremony');
 
 const MODES = {
     // Answers its own prompts, a quick check that the ceremony runs end to
-    // end. It keeps no transcript, so repeated runs leave nothing to clean.
-    headless: { name: 'Dry run', args: ['--no-transcript'] },
-    // The person answers every prompt, and the transcript is kept.
+    // end.
+    headless: { name: 'Dry run', args: [] },
+    // The person answers every prompt.
     tui: { name: 'Interactive dry run', args: ['--frontend', 'tui'] },
 };
+
+// Dry runs write their transcript and the ceremony's outputs here, not beside
+// the ceremony: mock keys and certificates must not land in the repository.
+// The run prints its directory when it ends.
+const OUTPUT_DIR = path.join(os.tmpdir(), 'rite-dry-runs');
 
 /**
  * Runs `rite run --dry-run` on the ceremony as a task, whose terminal stays
@@ -35,9 +41,11 @@ async function dryRun(uri, mode) {
         vscode.workspace.getWorkspaceFolder(document.uri) ?? vscode.TaskScope.Workspace,
         `${name} ${path.basename(fileName)}`,
         'rite',
-        new vscode.ProcessExecution(cli, ['run', '--dry-run', ...args, fileName], {
-            cwd: path.dirname(fileName),
-        })
+        new vscode.ProcessExecution(
+            cli,
+            ['run', '--dry-run', '--output', OUTPUT_DIR, ...args, fileName],
+            { cwd: path.dirname(fileName) }
+        )
     );
     task.presentationOptions = {
         reveal: vscode.TaskRevealKind.Always,
