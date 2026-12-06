@@ -2,7 +2,7 @@
   "name": "rite",
   "displayName": "Rite Language",
   "description": "Ceremony YAML diagnostics, hover, completion, a live script preview, and dry runs for the Rite DSL",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "publisher": "rite-ly",
   "license": "MIT",
   "repository": {
